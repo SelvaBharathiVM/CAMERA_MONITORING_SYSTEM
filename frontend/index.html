@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Camera Monitoring Dashboard</title>
+    <link rel="stylesheet" href="css.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👁️</text></svg>">
+</head>
+<body>
+    <div class="app-container" id="app">
+        <!-- Premium Top Navigation Bar -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="logo" title="AI Camera Monitoring System">
+                    <i class="fas fa-video"></i>
+                    <span>AI Camera Monitor</span>
+                </div>
+            </div>
+            <div class="nav-center">
+                <div class="status-summary">
+                    <div class="status-item" title="Online Cameras">
+                        <i class="fas fa-video status-icon online"></i>
+                        <span id="online-count">0</span>
+                        <small>Online</small>
+                    </div>
+                    <div class="status-item" title="Offline Cameras">
+                        <i class="fas fa-video-slash status-icon offline"></i>
+                        <span id="offline-count">0</span>
+                        <small>Offline</small>
+                    </div>
+                    <div class="status-item" title="Total Cameras">
+                        <i class="fas fa-circle status-icon total"></i>
+                        <span id="total-count">0</span>
+                        <small>Total</small>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="btn btn-outline" id="refreshBtn" title="Refresh Camera Status">
+                    <i class="fas fa-sync"></i>
+                    Refresh
+                </button>
+                <button class="btn btn-primary" id="discoverBtn" title="Discover Cameras on Network">
+                    <i class="fas fa-search"></i>
+                    Discover Cameras
+                </button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="agent-status" title="AI Agent Status">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Agent Active</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Premium Main Content -->
+        <main class="main-content">
+            <div class="dashboard-container">
+                <!-- Premium Status Cards -->
+                <div class="main-stats">
+                    <div class="main-stat-card online" title="Online Cameras">
+                        <div class="stat-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="large-online-count">0</div>
+                            <div class="stat-label">Cameras Online</div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-stat-card offline" title="Offline Cameras">
+                        <div class="stat-icon">
+                            <i class="fas fa-video-slash"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="large-offline-count">0</div>
+                            <div class="stat-label">Cameras Offline</div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-stat-card total" title="Total Cameras">
+                        <div class="stat-icon">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="large-total-count">0</div>
+                            <div class="stat-label">Total Cameras</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Premium Single Column Camera List -->
+                <div class="cameras-list">
+                    <h2>Camera Status Monitor</h2>
+                    <div class="cameras-container" id="cameras-container">
+                        <!-- Loading skeleton states -->
+                        <div class="camera-item loading">
+                            <div class="camera-name skeleton-text"></div>
+                            <div class="camera-status skeleton-status"></div>
+                        </div>
+                        <div class="camera-item loading">
+                            <div class="camera-name skeleton-text"></div>
+                            <div class="camera-status skeleton-status"></div>
+                        </div>
+                        <div class="camera-item loading">
+                            <div class="camera-name skeleton-text"></div>
+                            <div class="camera-status skeleton-status"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
